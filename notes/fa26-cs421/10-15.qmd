@@ -1,0 +1,58 @@
+---
+title: "Unification"
+subtitle: "CS 421"
+date: 2026-10-15
+description: "Unification"
+---
+
+Denote lowercase letters as unification variables.
+Denote uppercase letters among (F, P, L, N, S) as term constructors with arity 2, 2, 1, 0, 0 respectively.
+
+We will run `Unify { ('b = F(N, S)), (P('a, 'c) = P('c, 'b)) }`, i.e. we have two constraints.
+The first asserts that the type variable `'b` must be equal to `F(N, S)`.
+The second asserts that the aggregate of two type variables `P('a, 'c)` must be equal to the aggregate `P('c, 'b)`.
+The solution is obviously that
+
+- `'a` equals `F(N, S)`
+- `'b` equals `F(N, S)`
+- `'c` equals `F(N, S)`
+
+Now, (one instantiation) of steps could be:
+
+- `Unify { (P('a, 'c) = P('c, F(N, S))) } o {'b -> F(N, S)}` by eliminate on `'b = F(N, S)`: 
+- `Unify { ('a = 'c), ('c = F(N, S)) } o {'b -> F(N, S)}` by decompose on `P('a, 'c) = P('c, F(N, S))`: 
+- `Unify { ('a = F(N, S)) } o {'c = F(N, S)} o {'b -> F(N, S)}` by eliminate on `'c = F(N, S)`: 
+- `Unify { } o {'a -> F(N, S)} o {'c = F(N, S)} o {'b -> F(N, S)}` by eliminate on `'a = F(N, S)`: 
+
+And we get a final answer of: `{'a -> F(N, S), 'b -> F(N, S), 'c -> F(N, S)}`.
+
+{{< pagebreak >}}
+
+As another example, we will run `Unify {(F('a,F('b,'b)) = F(P('c,L('c)), F(P('e,L('d)),P('c,'f)))), (P(P(N,'d),'c) = P('a,'c))}`, i.e. now with 2 constraints that are more nested.
+
+- `Unify {('a = P('c,L('c))), (F('b,'b) = F(P('e,L('d)),P('c,'f))), (P(P(N,'d),'c) = P('a,'c))}` by Decompose on `(F('a,F('b,'b)) = F(P('c,L('c)), F(P('e,L('d)),P('c,'f))))`
+- `Unify {('a = P('c,L('c))), (F('b,'b) = F(P('e,L('d)),P('c,'f))), (P(N,'d) = 'a), ('c = 'c)}` by Decompose on `(P(P(N,'d),'c) = P('a,'c))`
+- `Unify {('a = P('c,L('c))), (F('b,'b) = F(P('e,L('d)),P('c,'f))), (P(N,'d) = 'a)}` by Delete on `('c = 'c)`
+- `Unify {('a = P('c,L('c))), (F('b,'b) = F(P('e,L('d)),P('c,'f))), ('a = P(N,'d))}` by Orient on `(P(N,'d) = 'a)`
+- `Unify {(P(N,'d) = P('c,L('c))), (F('b,'b) = F(P('e,L('d)),P('c,'f)))} o { 'a -> P(N, 'd) }` by Eliminate on `('a = P(N,'d))`
+- `Unify {(N = 'c), ('d = L('c)), (F('b,'b) = F(P('e,L('d)),P('c,'f)))} o { 'a -> P(N, 'd) }` by Decompose on `(P(N,'d) = P('c,L('c)))`
+- `Unify {(N = 'c), (F('b,'b) = F(P('e,L(L('c))),P('c,'f)))} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Eliminate on `('d = L('c))`
+- `Unify {('c = N), (F('b,'b) = F(P('e,L(L('c))),P('c,'f)))} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Orient on `(N = 'c)`
+- `Unify {(F('b,'b) = F(P('e,L(L(N))),P(N,'f)))} o {'c -> N} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Eliminate on `('c = N)`
+- `Unify {('b = P('e,L(L(N)))), ('b = P(N,'f))} o {'c -> N} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Decompose on `(F('b,'b) = F(P('e,L(L(N))),P(N,'f)))`
+- `Unify {(P(N, 'f) = P('e,L(L(N))))} o {'c -> N} o {'b -> P(N, 'f)} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Eliminate on `('b = P(N,'f))`
+- `Unify {(N = 'e), ('f = L(L(N)))} o {'c -> N} o {'b -> P(N, 'f)} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Decompose on `(P(N, 'f) = P('e,L(L(N))))`
+- `Unify {('e = N), ('f = L(L(N)))} o {'c -> N} o {'b -> P(N, 'f)} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Orient on `(N = 'e)`
+- `Unify {('f = L(L(N)))} o {'e -> N} o {'c -> N} o {'b -> P(N, 'f)} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Eliminate on `('e = N)`
+- `Unify {} o {'f -> L(L(N))} o {'e -> N} o {'c -> N} o {'b -> P(N, 'f)} o {'d -> L('c)} o { 'a -> P(N, 'd) }` by Eliminate on `('f = L(L(N)))`
+
+And we get a final answer of: `{'f -> L(L(N)), 'e -> N, 'c -> N, 'b -> P(N, L(L(N))), 'd -> L(N), 'a -> P(N, L(N)) }`
+
+
+
+
+
+
+
+
+

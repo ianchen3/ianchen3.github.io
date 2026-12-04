@@ -1,0 +1,305 @@
+---
+title: "Hoare logic"
+subtitle: "CS 421"
+date: 2026-12-03
+description: "Hoare triples and inference rules for a simple imperative language, with worked proofs."
+---
+
+The language we will consider here is a simple imperative language.
+
+\begin{bnf}
+    $C$ -- \textsf{Commands} ::=
+    | $I \coloneq E$ -- \textsf{Assignment}
+    | $C$ \texttt{;} $C$ -- \textsf{Sequencing}
+    | \texttt{if} $B$ \texttt{then} $C$ \texttt{else} $C$ \texttt{fi} -- \textsf{If-then-else}
+    | \texttt{while} $B$ \texttt{do} $C$ \texttt{od} -- \textsf{While}
+    ;;
+\end{bnf}
+
+where $I$ ranges over program identifiers, $E$ over arithmetic expressions, and $B$ over boolean-valued expressions.
+
+## Hoare Semantics
+
+We will specify the semantics of this language using Hoare logic.
+Namely, we specify judgements as a *Hoare triple* $\{P\}\ C\ \{Q\}$: where $P$ is a precondition and $Q$ is a postcondition, with $C$ an expression.
+
+First, in any Hoare system, the following rules are allowed (by semantics of pre/post):
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{ P \Rightarrow P' \\ \{P'\}\ C \ \{Q\} }{ \{P\}\ C \ \{Q\} }
+    \qquad
+    \inferrule*[right=PostWeak]{ \{P\}\ C \ \{Q'\} \\ Q' \Rightarrow Q }{ \{P\}\ C \ \{Q\} }
+$
+```
+:::
+
+Now, for each language construct, we can specify a judgement.
+First, we have the \textsf{Assignment} construct, which is a simple substitution.
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=Assign]{ }{ \{P[e/x]\}\ x \coloneq e \ \{P\} }
+$
+```
+:::
+
+The above is the only part where the program state gets modified.
+Namely, to prove a postcondition $P$, we simply need to establish the condition after substituting all instances of $x$ with $e$.
+
+Now, we have the straightforward language constructs.
+To apply something in sequence is similar to transition logic.
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=Seq]{ \{P\}\ C_1 \ \{Q\} \\ \{Q\}\ C_2 \ \{R\} }{ \{P\}\ C_1 \texttt{;}\ C_2 \ \{R\} }
+$
+```
+:::
+
+and then to establish the postcondition of an If-Then-Else, then it has to hod in both branches (for each state of the predicate).
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=IfThenElse]{ \{P \land B\}\ C_1 \ \{Q\} \\ \{P \land \neg B\}\ C_2 \ \{Q\} }{ \{P\}\ \texttt{if}\ B \ \texttt{then}\ C_1 \ \texttt{else}\ C_2 \ \texttt{fi}\ \{Q\} }
+$
+```
+:::
+
+More interesting, and the construct that is most powerful, is loops.
+To prove something for a while loop, we need the idea of a loop invariant; suppose the predicate is $B$.
+Then, we want to prove a post-condition $P \land \neg B$ (since the loop only ends with $\neg B$ holds).
+Choosing $P$ can be quite non-obvious and creative (similar to an induction hypothesis), with $P \land B$ being the loop invariant: inside any iteration of the loop, it holds.
+Formally,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=While]{ \{P \land B\}\ C \ \{P\} }{ \{P\}\ \texttt{while}\ B \ \texttt{do}\ C \ \texttt{od}\ \{P \land \neg B\} }
+$
+```
+:::
+
+## Examples
+
+### Exercise 1
+
+Suppose we want to prove the result of a simple chain of arithmetic expression.
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=Seq]{
+        (1)\ \{a = 9 \land b = 13\}\ a \coloneq a + b \ \{a = 22 \land b = 13\} \\
+        (2)\ \{a = 22 \land b = 13\}\ b \coloneq a - b \ \{b = 9\}
+    }{ \{a = 9 \land b = 13\}\ a \coloneq a + b \texttt{;}\ b \coloneq a - b \ \{b = 9\} }
+$
+```
+:::
+
+We needed to add preconditions for the intermediate results.
+Then, with that, we just need to prove each intermediate holds, which is a simple reduction to the logic of arithmetic (strengthening the precondition and then assigning).
+
+First, incrementing $a$ by $b$,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{
+        \inferrule*[right=Assign]{ }{ \{a + b = 22 \land b = 13\}\ a \coloneq a + b \ \{a = 22 \land b = 13\} } \\
+        a = 9 \land b = 13 \Rightarrow a + b = 22 \land b = 13
+    }{ (1)\ \{a = 9 \land b = 13\}\ a \coloneq a + b \ \{a = 22 \land b = 13\} }
+$
+```
+:::
+
+And then negating $b$ and adding $a$,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{
+        a = 22 \land b = 13 \Rightarrow a - b = 9 \\
+        \inferrule*[right=Assign]{ }{ \{a - b = 9\}\ b \coloneq a - b \ \{b = 9\} }
+    }{ (2)\ \{a = 22 \land b = 13\}\ b \coloneq a - b \ \{b = 9\} }
+$
+```
+:::
+
+{{<pagebreak>}}
+
+### Exercise 2
+
+Next, let us prove the result containing a conditional.
+First, we split up the sequence of expressions.
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=Seq]{
+        (1)\ \{w > 3\}\ \texttt{if}\ w > 4 \ \texttt{then}\ y \coloneq w - 2 \ \texttt{else}\ y \coloneq w - 1 \ \texttt{fi}\ \{w > 3 \land y \ge 3\} \\
+        (2)\ \{w > 3 \land y \ge 3\}\ y \coloneq y + w \ \{y > 6\}
+    }{ \{w > 3\}\ \texttt{if}\ w > 4 \ \texttt{then}\ y \coloneq w - 2 \ \texttt{else}\ y \coloneq w - 1 \ \texttt{fi}\texttt{;}\ y \coloneq y + w \ \{y > 6\} }
+$
+```
+:::
+
+In both branches, we need to have an invariant, in order for the conclusion to be true.
+Here, what is sufficient is for $y \ge 3$, which we can use to prove the conclusion.
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{
+        w > 3 \land y \ge 3 \Rightarrow y + w > 6 \\
+        \inferrule*[right=Assign]{ }{ \{y + w > 6\}\ y \coloneq y + w \ \{y > 6\} }
+    }{ (2)\ \{w > 3 \land y \ge 3\}\ y \coloneq y + w \ \{y > 6\} }
+$
+```
+:::
+
+Now, it is straightforward to prove that this invariant holds after each branch:
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=IfThenElse]{
+        (3)\ \{w > 3 \land w > 4\}\ y \coloneq w - 2 \ \{w > 3 \land y \ge 3\} \\
+        (4)\ \{w > 3 \land \neg (w > 4)\}\ y \coloneq w - 1 \ \{w > 3 \land y \ge 3\}
+    }{ (1)\ \{w > 3\}\ \texttt{if}\ w > 4 \ \texttt{then}\ y \coloneq w - 2 \ \texttt{else}\ y \coloneq w - 1 \ \texttt{fi}\ \{w > 3 \land y \ge 3\} }
+$
+```
+:::
+
+for the first branch,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{
+        \inferrule*[right=Assign]{ }{ \{w > 3 \land w - 2 \ge 3\}\ y \coloneq w - 2 \ \{w > 3 \land y \ge 3\} } \\
+        w > 3 \land w > 4 \Rightarrow w > 3 \land w - 2 \ge 3
+    }{ (3)\ \{w > 3 \land w > 4\}\ y \coloneq w - 2 \ \{w > 3 \land y \ge 3\} }
+$
+```
+:::
+
+and the second branch,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{
+        \inferrule*[right=Assign]{ }{ \{w > 3 \land w - 1 \ge 3\}\ y \coloneq w - 1 \ \{w > 3 \land y \ge 3\} } \\
+        w > 3 \land \neg (w > 4) \Rightarrow w > 3 \land w - 1 \ge 3
+    }{ (4)\ \{w > 3 \land \neg (w > 4)\}\ y \coloneq w - 1 \ \{w > 3 \land y \ge 3\} }
+$
+```
+:::
+
+{{<pagebreak>}}
+
+### Exercise 3
+
+Suppose we want to prove the series formula $\sum_{i=0}^n i = \frac{n \cdot (n + 1)}{2}$.
+We will do so inductively: given the loop $W$, $\texttt{while}\ i \le n \ \texttt{do}\ r \coloneq r + i \texttt{;}\ i \coloneq i + 1 \ \texttt{od}$, we will prove
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*{
+        \cdots
+    }{ \{n \ge 0 \land r = 0\}\ i \coloneq 0 \texttt{;}\ W \ \{2 \cdot r = (n + 1) \cdot n\} }
+$
+```
+:::
+
+First, we apply the sequence rule,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=Seq]{
+        (1)\ \{n \ge 0 \land r = 0\}\ i \coloneq 0 \ \{n \ge 0 \land r = 0 \land i = 0\} \\
+        (2)\ \{n \ge 0 \land r = 0 \land i = 0\}\ W \ \{2 \cdot r = (n + 1) \cdot n\}
+    }{ \{n \ge 0 \land r = 0\}\ i \coloneq 0 \texttt{;}\ W \ \{2 \cdot r = (n + 1) \cdot n\} }
+$
+```
+:::
+
+Proving (1) is easy.
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{
+        \inferrule*[right=Assign]{ }{ \{n \ge 0 \land r = 0 \land 0 = 0\}\ i \coloneq 0 \ \{n \ge 0 \land r = 0 \land i = 0\} } \\
+        n \ge 0 \land r = 0 \Rightarrow n \ge 0 \land r = 0 \land 0 = 0
+    }{ (1)\ \{n \ge 0 \land r = 0\}\ i \coloneq 0 \ \{n \ge 0 \land r = 0 \land i = 0\} }
+$
+```
+:::
+
+Proving (2) is much more involved.
+Inductively, we need to establish a loop invariant.
+We know $r$ is supposed to represent a partial sum, and so we would want, at each step, $2 \cdot r = i \cdot (i - 1)$.
+This turns out to not actually be a sufficiently strong invariant, as when the while loop ends, we need a relation between $i$ and $n$ --- precisely, $i = n + 1$.
+Therefore, we put both together into a loop invariant $I(i)$, with  $2 \cdot r = i \cdot (i - 1) \land i \le n + 1$.
+
+Indeed, this invariant holds at the first iteration of the loop, with $i = 0$,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{
+        n \ge 0 \land r = 0 \land i = 0 \Rightarrow I(i) \\
+        (5)\ \{I(i)\}\ W \ \{2 \cdot r = (n + 1) \cdot n\}
+    }{ (2)\ \{n \ge 0 \land r = 0 \land i = 0\}\ W \ \{2 \cdot r = (n + 1) \cdot n\} }
+$
+```
+:::
+
+and is sufficient to prove the conclusion $I(i) \land (\neg (i \le n)) \implies 2 \cdot r = (n + 1) \cdot n$,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PostWeak]{
+        (3)\ \{I(i)\}\ W \ \{I(i) \land \neg (i \le n)\} \\
+        I(i) \land \neg (i \le n) \Rightarrow 2 \cdot r = (n + 1) \cdot n
+    }{ (5)\ \{I(i)\}\ W \ \{2 \cdot r = (n + 1) \cdot n\} }
+$
+```
+:::
+
+Finally, we just have to prove (3), the main inductive step.
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=While]{
+        \inferrule*[right=Seq, width=35em]{
+            (4)\ \{I(i) \land i \le n\}\ r \coloneq r + i \ \{I(i + 1)\} \\
+            \inferrule*[right=Assign]{ }{ \{I(i + 1)\}\ i \coloneq i + 1 \ \{I(i)\} }
+        }{ \{I(i) \land i \le n\}\ r \coloneq r + i \texttt{;}\ i \coloneq i + 1 \ \{I(i)\} }
+    }{ (3)\ \{I(i)\}\ W \ \{I(i) \land \neg (i \le n)\} }
+$
+```
+:::
+
+where (4) is basic arithmetic,
+
+::: {.latex-svg}
+```{=latex}
+$
+    \inferrule*[right=PreStr]{
+        \inferrule*[right=Assign]{ }{ \{2 \cdot (r + i) = (i + 1) \cdot (i + 1 - 1) \land i + 1 \le n + 1\}\ r \coloneq r + i \ \{I(i + 1)\} } \\
+        I(i) \land i \le n \Rightarrow 2 \cdot (r + i) = (i + 1) \cdot (i + 1 - 1) \land i + 1 \le n + 1
+    }{ (4)\ \{I(i) \land i \le n\}\ r \coloneq r + i \ \{I(i + 1)\} }
+$
+```
+:::
