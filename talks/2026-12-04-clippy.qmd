@@ -1,0 +1,8 @@
+---
+title: "Faster Clippy with Parallel and Incremental Lints"
+subtitle: "CS 598 APE · Urbana, IL, USA"
+date: 2026-12-04
+description: "CS598 Advanced Performance Engineering Final Project"
+---
+
+[Slides](/files/talks/2026-12-04-clippy/slides.pdf)
