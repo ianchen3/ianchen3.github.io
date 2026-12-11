@@ -1,0 +1,8 @@
+---
+title: "Improving Vision-Language Models with YOLO-Based Region Proposals"
+subtitle: "Course Presentation"
+date: 2026-05-08
+description: "CS543 Computer Vision Project, with Jerry Huang, Junjie Gao, and Haoyu Li"
+---
+
+[Paper](/files/talks/2026-05-08-yolo-clip/paper.pdf)

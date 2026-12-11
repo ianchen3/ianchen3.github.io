@@ -1,0 +1,8 @@
+---
+title: "Fine-grained Remote Memory Access for Distributed Graph Processing"
+subtitle: "Course Presentation"
+date: 2026-12-09
+description: "ECE509/CS598 Programmable and High Speed Networks Final Project"
+---
+
+[Paper](/files/talks/2026-12-09-remote-memory/paper.pdf) · [Slides](/files/talks/2026-12-09-remote-memory/slides.pdf)

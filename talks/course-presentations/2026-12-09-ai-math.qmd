@@ -1,0 +1,8 @@
+---
+title: "Impact and Disruption of AI in Math"
+subtitle: "Course Presentation"
+date: 2026-12-09
+description: "STAT432 Basics of Statistical Learning Final Project"
+---
+
+[Paper](/files/talks/2026-12-09-ai-math/paper.pdf) · [Slides](/files/talks/2026-12-09-ai-math/slides.pdf) · [Video](https://drive.google.com/file/d/1xq_2EFDnZFMEz1SkzGDokmMzsUjA_scz/view?usp=sharing)

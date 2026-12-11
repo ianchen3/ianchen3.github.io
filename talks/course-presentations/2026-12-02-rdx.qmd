@@ -1,6 +1,6 @@
 ---
 title: "Remote Direct Code Execution"
-subtitle: "ECE 509/CS 598 · Urbana, IL, USA"
+subtitle: "Course Presentation"
 date: 2026-12-02
 description: "3 minute lightning talk for Programmable and High Speed Networks"
 ---
