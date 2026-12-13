@@ -50,13 +50,22 @@
     ]
   },
   {
-    "listing": "/publications/index.html",
+    "listing": "/talks/index.html",
     "items": [
-      "/publications/vu-le2026improving.html",
-      "/publications/vu-le2025using.html",
-      "/publications/chen2026improved.html",
-      "/publications/vu-le2026dense.html",
-      "/publications/park2026modeling.html"
+      "/talks/course-presentations/index.html",
+      "/talks/siam/index.html",
+      "/talks/sigma/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": []
+  },
+  {
+    "listing": "/blog/index.html",
+    "items": [
+      "/blog/mindbenders/index.html",
+      "/blog/cycle.html"
     ]
   },
   {
@@ -69,22 +78,13 @@
     ]
   },
   {
-    "listing": "/blog/index.html",
+    "listing": "/publications/index.html",
     "items": [
-      "/blog/mindbenders/index.html",
-      "/blog/cycle.html"
-    ]
-  },
-  {
-    "listing": "/index.html",
-    "items": []
-  },
-  {
-    "listing": "/talks/index.html",
-    "items": [
-      "/talks/course-presentations/index.html",
-      "/talks/siam/index.html",
-      "/talks/sigma/index.html"
+      "/publications/vu-le2026improving.html",
+      "/publications/vu-le2025using.html",
+      "/publications/chen2026improved.html",
+      "/publications/vu-le2026dense.html",
+      "/publications/park2026modeling.html"
     ]
   },
   {
@@ -94,6 +94,7 @@
       "/talks/course-presentations/2026-12-09-remote-memory.html",
       "/talks/course-presentations/2026-12-04-clippy.html",
       "/talks/course-presentations/2026-12-02-rdx.html",
+      "/talks/course-presentations/2026-05-11-grant-disparity.html",
       "/talks/course-presentations/2026-05-08-yolo-clip.html",
       "/talks/course-presentations/2025-12-13-fat-tree.html",
       "/talks/course-presentations/2025-05-06-magus.html"
