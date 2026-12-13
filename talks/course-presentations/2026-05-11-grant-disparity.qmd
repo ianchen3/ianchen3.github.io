@@ -1,0 +1,8 @@
+---
+title: "Investigating Racial Disparity of Funding Grants in Healthcare"
+subtitle: "Course Presentation"
+date: 2026-05-11
+description: "EPOL310 Race and Cultural Diversity Final Paper"
+---
+
+[Paper](/files/talks/2026-05-11-grant-disparity/paper.pdf)
