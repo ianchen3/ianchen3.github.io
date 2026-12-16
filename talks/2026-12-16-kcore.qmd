@@ -5,4 +5,4 @@ date: 2026-12-16
 description: "Community search finds the community around a given set of nodes. We present two methods (SteinerKCore, Par-ShellStruct) for k-core community search, scaling to billion-edge networks."
 ---
 
-[Slides](/files/talks/2026-12-16-kcore/slides.pdf) · [Handout](/files/talks/2026-12-16-kcore/handout.pdf) · [Paper](/publications/chen2026improved.qmd)
+[Slides](/files/talks/2026-12-16-kcore/slides.pdf) · [Handout](/files/talks/2026-12-16-kcore/handout.pdf) · [Paper](/publications/chen2026improved.qmd) · [Video](https://illinois.zoom.us/rec/share/xZg2Ds8gQUpVMrjlnmtmX861Oud9GMgjqJLA2I4PEXe9mNrT905XyvyyT5CZ85Ad.8IoVVgYBqP9JsrkV)
