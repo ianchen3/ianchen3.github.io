@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-09">
-<meta name="description" content="STAT432 Basics of Statistical Learning Final Project">
+<meta name="dcterms.date" content="2026-12-16">
+<meta name="description" content="Community search finds the community around a given set of nodes. We present two methods (SteinerKCore, Par-ShellStruct) for k-core community search, scaling to billion-edge networks.">
 
-<title>Impact and Disruption of AI in Math – Ian Chen</title>
+<title>Improved Methods for k-Core Community Search – Ian Chen</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -84,6 +84,35 @@ ul.task-list li input[type="checkbox"] {
 window.MathJax = { loader: { load: ['[tex]/mathtools'] }, tex: { packages: { '[+]': ['mathtools'] } } };
 </script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -320,13 +349,13 @@ window.MathJax = { loader: { load: ['[tex]/mathtools'] }, tex: { packages: { '[+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Impact and Disruption of AI in Math</h1>
-<p class="subtitle lead">STAT 432 · Urbana, IL, USA</p>
+<h1 class="title">Improved Methods for <span class="math inline">\(k\)</span>-Core Community Search</h1>
+<p class="subtitle lead">Presentation · PPoSS Project Meeting · Virtual</p>
 </div>
 
 <div>
   <div class="description">
-    STAT432 Basics of Statistical Learning Final Project
+    Community search finds the community around a given set of nodes. We present two methods (SteinerKCore, Par-ShellStruct) for k-core community search, scaling to billion-edge networks.
   </div>
 </div>
 
@@ -337,7 +366,7 @@ window.MathJax = { loader: { load: ['[tex]/mathtools'] }, tex: { packages: { '[+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 9, 2026</p>
+      <p class="date">December 16, 2026</p>
     </div>
   </div>
   
@@ -349,7 +378,7 @@ window.MathJax = { loader: { load: ['[tex]/mathtools'] }, tex: { packages: { '[+
 </header>
 
 
-<p><a href="../files/talks/2026-12-09-ai-math/paper.pdf">Paper</a> · <a href="../files/talks/2026-12-09-ai-math/slides.pdf">Slides</a> · <a href="https://drive.google.com/file/d/1xq_2EFDnZFMEz1SkzGDokmMzsUjA_scz/view?usp=sharing">Video</a></p>
+<p><a href="../files/talks/2026-12-16-kcore/slides.pdf">Slides</a> · <a href="../files/talks/2026-12-16-kcore/handout.pdf">Handout</a> · <a href="../publications/chen2026improved.html">Paper</a></p>
 
 
 
@@ -774,7 +803,7 @@ window.MathJax = { loader: { load: ['[tex]/mathtools'] }, tex: { packages: { '[+
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Site last updated 2026-12-10</p>
+<p>Site last updated 2026-12-16</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

@@ -1,8 +1,0 @@
----
-title: "A Scalable, Commodity Data Center Network Architecture"
-subtitle: "Course Presentation"
-date: 2025-12-13
-description: "CS438 Communication Networks Mini Project, with Andrew Loh"
----
-
-[Slides](/files/talks/2025-12-13-fat-tree/slides.pdf)
