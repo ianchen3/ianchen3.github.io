@@ -4,7 +4,7 @@
     "href": "news/index.html",
     "title": "News",
     "section": "",
-    "text": "Gave a talk on k-core community search at the PPoSS project meeting!\n\n\nDec 16, 2026\n\n\n\n\nYet more course presentations: STAT 432 and CS 598 HPN\n\n\nDec 10, 2026\n\n\n\n\nFinal stretch of my busiest semester at UIUC! Lots of course presentations: CS598 HPN and APE\n\n\nDec 4, 2026\n\n\n\n\nImproved methods for k-Core Community Search is accepted for publication at CompleNet 2027!\n\n\nNov 21, 2026\n\n\n\n\nChanged site format to Quarto!\n\n\nNov 5, 2026\n\n\n\n\nModeling Citations and Cartels is accepted for publication at Complex Networks 2026!\n\n\nOct 1, 2026\n\n\n\nNo matching items"
+    "text": "Gave a talk on k-core community search at the PPoSS project meeting! Many good questions, inspiring me to think more about distributed and GPU versions.\n\n\nDec 16, 2026\n\n\n\n\nYet more course presentations: STAT 432 and CS 598 HPN\n\n\nDec 10, 2026\n\n\n\n\nFinal stretch of my busiest semester at UIUC! Lots of course presentations: CS598 HPN and APE\n\n\nDec 4, 2026\n\n\n\n\nImproved methods for k-Core Community Search is accepted for publication at CompleNet 2027!\n\n\nNov 21, 2026\n\n\n\n\nChanged site format to Quarto!\n\n\nNov 5, 2026\n\n\n\n\nModeling Citations and Cartels is accepted for publication at Complex Networks 2026!\n\n\nOct 1, 2026\n\n\n\nNo matching items"
   },
   {
     "objectID": "notes/su26-reading/normalized-cuts.html",
@@ -354,7 +354,7 @@
     "href": "index.html#news",
     "title": "Ian Chen",
     "section": "News",
-    "text": "News\n\n\n\n\nGave a talk on k-core community search at the PPoSS project meeting!\n\n\nDec 16, 2026\n\n\n\n\nYet more course presentations: STAT 432 and CS 598 HPN\n\n\nDec 10, 2026\n\n\n\n\nFinal stretch of my busiest semester at UIUC! Lots of course presentations: CS598 HPN and APE\n\n\nDec 4, 2026\n\n\n\nNo matching items\n\nAll news"
+    "text": "News\n\n\n\n\nGave a talk on k-core community search at the PPoSS project meeting! Many good questions, inspiring me to think more about distributed and GPU versions.\n\n\nDec 16, 2026\n\n\n\n\nYet more course presentations: STAT 432 and CS 598 HPN\n\n\nDec 10, 2026\n\n\n\n\nFinal stretch of my busiest semester at UIUC! Lots of course presentations: CS598 HPN and APE\n\n\nDec 4, 2026\n\n\n\nNo matching items\n\nAll news"
   },
   {
     "objectID": "blog/cycle.html",
@@ -508,7 +508,7 @@
     "href": "talks/2026-12-16-kcore.html",
     "title": "Improved Methods for \\(k\\)-Core Community Search",
     "section": "",
-    "text": "Slides · Handout · Paper"
+    "text": "Slides · Handout · Paper · Video"
   },
   {
     "objectID": "talks/course-presentations/2025-05-06-magus.html",
