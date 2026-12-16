@@ -1,0 +1,8 @@
+---
+title: "Improved Methods for $k$-Core Community Search"
+subtitle: "Presentation · PPoSS Project Meeting · Virtual"
+date: 2026-12-16
+description: "Community search finds the community around a given set of nodes. We present two methods (SteinerKCore, Par-ShellStruct) for k-core community search, scaling to billion-edge networks."
+---
+
+[Slides](/files/talks/2026-12-16-kcore/slides.pdf) · [Handout](/files/talks/2026-12-16-kcore/handout.pdf) · [Paper](/publications/chen2026improved.qmd)
